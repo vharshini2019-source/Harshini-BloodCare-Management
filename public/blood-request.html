@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood | Harshini BloodCare</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #ed1745;
+            --maroon: #75132f;
+            --navy: #173354;
+            --muted: #607594;
+            --pink: #fff0f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff8fa;
+            color: var(--navy);
+        }
+
+        /* TOP HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 5%;
+            background: #fff;
+            border-bottom: 1px solid #f5e5e9;
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .brand h1 span {
+            color: var(--red);
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* TOP NAVIGATION */
+
+        .navbar {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 4%;
+            background: #fff;
+            box-shadow: 0 5px 20px #8b17300a;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #44546b;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 11px 15px;
+            border-radius: 25px;
+            transition: 0.25s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: white;
+            background: linear-gradient(100deg, #f52b53, #bd1040);
+        }
+
+        /* PAGE INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 36px 20px 20px;
+        }
+
+        .intro .tag {
+            color: var(--red);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .intro h2 {
+            font-size: clamp(27px, 4vw, 39px);
+            margin: 10px 0;
+        }
+
+        .intro h2 span {
+            color: var(--red);
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* MAIN SECTION */
+
+        .request-container {
+            max-width: 1200px;
+            margin: 20px auto 55px;
+            padding: 0 22px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        /* IMAGE CARD */
+
+        .image-card {
+            position: relative;
+            min-height: 580px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #75132f;
+            box-shadow: 0 12px 35px #75132f18;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 580px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            color: white;
+            background: linear-gradient(
+                to top,
+                rgba(56, 5, 22, 0.92),
+                rgba(56, 5, 22, 0.05) 75%
+            );
+        }
+
+        .image-overlay .small-tag {
+            color: #ffb8c8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .image-overlay h3 {
+            font-size: 30px;
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+
+        .image-overlay p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #fff0f3;
+        }
+
+        .image-overlay .promise {
+            margin-top: 22px;
+            padding: 13px;
+            border: 1px solid #ffffff55;
+            border-radius: 12px;
+            background: #ffffff16;
+            font-size: 12px;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #f2e4e9;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px #75132f0b;
+        }
+
+        .form-heading {
+            margin-bottom: 25px;
+        }
+
+        .form-heading h3 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #34445d;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            color: #263b58;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px #ed174512;
+        }
+
+        input::placeholder {
+            color: #9aa6b7;
+        }
+
+        .urgent-note {
+            padding: 12px;
+            background: #fff3e8;
+            border: 1px solid #ffe0c2;
+            color: #99521c;
+            border-radius: 10px;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 15px;
+            margin-top: 22px;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #f52b53, #bd1040);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px #ed174530;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .footer {
+            padding: 23px 5%;
+            text-align: center;
+            background: #501326;
+            color: white;
+            font-size: 12px;
+        }
+
+        .footer span {
+            color: #ff8297;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .header {
+                flex-wrap: wrap;
+            }
+
+            .request-container {
+                grid-template-columns: 1fr;
+                max-width: 700px;
+            }
+
+            .image-card,
+            .image-card img {
+                min-height: 380px;
+                height: 380px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .navbar {
+                justify-content: flex-start;
+            }
+
+            .navbar a {
+                font-size: 11px;
+                padding: 9px 10px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .intro {
+                padding-top: 27px;
+            }
+
+            .image-overlay h3 {
+                font-size: 25px;
+            }
+
+            .request-container {
+                padding: 0 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <h1>🩸 Harshini <span>BloodCare</span></h1>
+            <p>Every Drop Counts. Every Donor Matters.</p>
+        </div>
+ 
+
+    <!-- NAVIGATION LINKS -->
+    <nav class="navbar">
+        <a href="index.html">⌂ Home</a>
+        <a href="register.html">＋ Register Donor</a>
+        <a href="dashboard.html">▦ Dashboard</a>
+        <a href="blood-request.html" class="active">🩸 Request Blood</a>
+        <a href="blood-requests.html">♧ View Requests</a>
+        <a href="all-donors.html">👥 All Donors</a>
+   
+    </nav>
+   </header>
+    <!-- PAGE INTRO -->
+    <section class="intro">
+        <div class="tag">♥ EVERY SECOND MATTERS</div>
+        <h2>Request <span>Blood</span></h2>
+        <p>
+            Need blood for a patient? Submit your request below.
+            Let's connect patients with potential donors.
+        </p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="request-container">
+
+        <!-- BLOOD DONATION IMAGE -->
+        <section class="image-card">
+            <img
+                src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1000&q=85"
+                alt="Blood donation and healthcare"
+            >
+
+            <div class="image-overlay">
+                <div class="small-tag">HARSHINI BLOODCARE</div>
+                <h3>Be the reason<br>someone smiles again.</h3>
+                <p>
+                    Every blood request matters. Your information helps
+                    us connect patients with potential blood donors.
+                </p>
+                <div class="promise">
+                    ♥ Every drop counts. Every life matters.
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOOD REQUEST FORM -->
+        <section class="form-card">
+            <div class="form-heading">
+                <h3>Blood Request Form</h3>
+                <p>Please provide the patient's details accurately.</p>
+            </div>
+
+            <form id="bloodRequestForm">
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="patient_name">Patient Name *</label>
+                        <input
+                            type="text"
+                            id="patient_name"
+                            name="patient_name"
+                            placeholder="Enter patient's full name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blood_group">Required Blood Group *</label>
+                        <select id="blood_group" name="blood_group" required>
+                            <option value="">Select blood group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="units">Units Required *</label>
+                        <input
+                            type="number"
+                            id="units"
+                            name="units"
+                            min="1"
+                            max="100"
+                            placeholder="Enter units"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="hospital_name">Hospital Name *</label>
+                        <input
+                            type="text"
+                            id="hospital_name"
+                            name="hospital_name"
+                            placeholder="Enter hospital name"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            placeholder="Enter city"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_phone">Contact Phone *</label>
+                        <input
+                            type="tel"
+                            id="contact_phone"
+                            name="contact_phone"
+                            placeholder="10-digit mobile number"
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                            title="Enter a valid 10-digit Indian mobile number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="urgency">Request Urgency *</label>
+                        <select id="urgency" name="urgency" required>
+                            <option value="">Select urgency</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Emergency">Emergency</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <div class="urgent-note">
+                            <strong>Important:</strong> Submitting a request
+                            does not guarantee blood availability. For an
+                            emergency, contact the hospital blood bank
+                            immediately.
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit Blood Request →
+                </button>
+
+                <p id="message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 <span>Harshini BloodCare</span> |
+        Every Drop Counts. Every Donor Matters.
+    </footer>
+
+    <!-- FORM SUBMISSION -->
+    <script>
+        const form = document.getElementById("bloodRequestForm");
+        const message = document.getElementById("message");
+        const submitBtn = document.getElementById("submitBtn");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) return;
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            data.units = Number(data.units);
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch("/api/blood-requests", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || result.error ||
+                        "Unable to submit the request."
+                    );
+                }
+
+                message.style.color = "#13834a";
+                message.textContent =
+                    result.message || "Blood request submitted successfully!";
+
+                form.reset();
+
+            } catch (error) {
+                message.style.color = "#d71940";
+                message.textContent =
+                    error.message === "Failed to fetch"
+                    ? "Server connection failed. Please check whether your server is running."
+                    : error.message;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Blood Request →";
+            }
+        });
+    </script>
+
+</body>
+</html>
