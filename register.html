@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Donor | Harshini BloodCare</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --red: #e71942;
+    --dark-red: #85152f;
+    --navy: #192b43;
+    --muted: #687991;
+    --light: #fff5f6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #fff8f8, #ffecef, #fffafa);
+    color: var(--navy);
+}
+
+.header {
+    background: rgba(255,255,255,.96);
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px #7c18300c;
+}
+
+.brand h1 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand h1 span {
+    color: var(--red);
+}
+
+.brand p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--navy);
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+nav a:hover, nav a.active {
+    background: var(--red);
+    color: white;
+}
+
+.hero {
+    max-width: 1200px;
+    margin: 42px auto 25px;
+    padding: 0 22px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.hero h2 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.main-card {
+    max-width: 1160px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.25fr .85fr;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px #9d233015;
+    border: 1px solid #f6e5e8;
+}
+
+.form-panel {
+    padding: 35px;
+}
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    background: #ffe1e5;
+    color: var(--red);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.form-heading h3 {
+    font-size: 24px;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 21px 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 14px 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.field input:focus, .field select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px #e7194214;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #fa254b, #d80c35);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px #e719422b;
+    transition: .25s;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 23px #e7194238;
+}
+
+.register-btn:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+}
+
+.privacy {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 17px;
+}
+
+#message {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#message.success {
+    color: #16834b;
+}
+
+#message.error {
+    color: #d7193f;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e8eaf0;
+    width: 100%;
+    text-decoration: none;
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.visual-panel {
+    position: relative;
+    background: linear-gradient(150deg, #ffe0e1, #fff1ed 55%, #ffced6);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.visual-panel h3 {
+    font-size: 27px;
+    color: #a31332;
+    line-height: 1.45;
+    margin-bottom: 17px;
+}
+
+.donor-image {
+    width: 100%;
+    max-width: 390px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px #7c18301a;
+}
+
+.visual-panel > p {
+    margin-top: 18px;
+    color: #772139;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.benefit {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6d2036;
+}
+
+.benefit span {
+    display: grid;
+    place-items: center;
+    margin: 0 auto 9px;
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    background: #ffd8df;
+    font-size: 22px;
+}
+
+.footer {
+    background: #501326;
+    color: white;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer h3 span {
+    color: #ff8297;
+}
+
+.footer p {
+    font-size: 12px;
+    color: #f6dfe5;
+    margin-top: 5px;
+}
+
+@media (max-width: 850px) {
+    .main-card {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-panel {
+        min-height: auto;
+    }
+
+    .donor-image {
+        height: 280px;
+    }
+
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .form-panel {
+        padding: 23px 17px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-heading h3 {
+        font-size: 20px;
+    }
+
+    .hero {
+        margin-top: 28px;
+    }
+
+    .visual-panel h3 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <h1>🩸 Harshini <span>BloodCare</span></h1>
+        <p>Every Drop Counts. Every Donor Matters.</p>
+    </div>
+
+    <nav>
+            <a href="/index.html">⌂ &nbsp; Home</a>
+    <a href="/register.html" class="active">＋ &nbsp; Register Donor</a>
+    <a href="/dashboard.html">▦ &nbsp; Dashboard</a>
+    <a href="/blood-request.html">Request Blood</a>
+    <a href="/blood-requests.html">🩸 &nbsp; View Requests</a>
+    <a href="/all-donors.html">👥 &nbsp; All Donors</a>
+  
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">♥ &nbsp; BECOME A HERO</div>
+    <h2>Register as a <span>Blood Donor</span></h2>
+    <p>Your kindness can make a difference. Join our community of donors<br>
+       and help connect people with the gift of life.</p>
+</section>
+
+<main class="main-card">
+
+    <section class="form-panel">
+        <div class="form-heading">
+            <div class="avatar">♟</div>
+            <div>
+                <h3>Donor Registration</h3>
+                <p>Fill in your details to register as a donor.</p>
+            </div>
+        </div>
+
+        <form id="donorForm">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name"
+                        placeholder="Enter your full name" maxlength="100" required>
+                </div>
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age"
+                        placeholder="Enter your age" min="18" max="65" required>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="blood_group">Blood Group</label>
+                    <select id="blood_group" name="blood_group" required>
+                        <option value="">Select Blood Group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                        placeholder="10-digit phone number"
+                        inputmode="numeric" pattern="[0-9]{10}"
+                        maxlength="10" required>
+                </div>
+
+                <div class="field">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city"
+                        placeholder="Enter your city" maxlength="100" required>
+                </div>
+
+                <div class="full-width">
+                    <button type="submit" id="submitBtn" class="register-btn">
+                        ♥ &nbsp; Register Donor &nbsp; →
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <p class="privacy">🔒 Your information is handled with care.</p>
+        <p id="message" role="status" aria-live="polite"></p>
+        <a href="/index.html" class="back-link">← &nbsp; Back to Home</a>
+    </section>
+
+    <aside class="visual-panel">
+        <h3>Be a Donor.<br>Be a Hero. ♥</h3>
+
+        <img class="donor-image"
+             src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85"
+             alt="Blood donation awareness">
+
+        <p>One small act of kindness can bring hope<br>
+           to someone who needs it.</p>
+
+        <div class="benefits">
+            <div class="benefit">
+                <span>🩸</span>
+                Save Lives
+            </div>
+            <div class="benefit">
+                <span>♥</span>
+                Make a Difference
+            </div>
+            <div class="benefit">
+                <span>👥</span>
+                Help Community
+            </div>
+        </div>
+    </aside>
+
+</main>
+
+<footer class="footer">
+    <div>
+        <h3>🩸 Harshini <span>BloodCare</span></h3>
+        <p>Every Drop Counts. Every Donor Matters.</p>
+    </div>
+    <p>♥ Together, we can create a healthier tomorrow.</p>
+</footer>
+
+<script>
+const donorForm = document.getElementById("donorForm");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+donorForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    message.textContent = "";
+    message.className = "";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Registering...";
+
+    const donorData = Object.fromEntries(
+        new FormData(donorForm).entries()
+    );
+
+    donorData.age = Number(donorData.age);
+
+    if (!/^[0-9]{10}$/.test(donorData.phone)) {
+        message.textContent = "Please enter a valid 10-digit phone number.";
+        message.className = "error";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "♥ Register Donor →";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/donors", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(donorData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Registration failed.");
+        }
+
+        message.textContent =
+            result.message || "Donor registered successfully!";
+        message.className = "success";
+        donorForm.reset();
+
+    } catch (error) {
+        console.error("Registration error:", error);
+        message.textContent = error.message ||
+            "Unable to register. Please check the server.";
+        message.className = "error";
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "♥ Register Donor →";
+    }
+});
+</script>
+
+</body>
+</html>
