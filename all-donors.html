@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Donors | Harshini BloodCare</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f3f5fc;
+    color: #202b45;
+}
+
+.header {
+    min-height: 130px;
+    background: #ad0d32;
+    color: white;
+    padding: 22px 2.7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    font-size: 46px;
+}
+
+.brand h1 {
+    font-size: 32px;
+    margin-bottom: 9px;
+}
+
+.brand p {
+    font-size: 16px;
+    color: #ffe5ec;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    padding: 15px 13px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.navbar a:hover {
+    background: #c92349;
+}
+
+.navbar a.active {
+    background: #e83255;
+    box-shadow: 0 4px 10px #70001f35;
+}
+
+main {
+    max-width: 1570px;
+    margin: 42px auto;
+    padding: 0 25px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.page-heading h2 {
+    font-size: 36px;
+    color: #b20d36;
+    margin-bottom: 16px;
+}
+
+.page-heading p {
+    color: #66758f;
+    font-size: 19px;
+}
+
+.count-card {
+    background: #fff0f3;
+    border-left: 6px solid #b20d36;
+    border-radius: 16px;
+    padding: 25px 30px;
+    min-width: 250px;
+}
+
+.count-card p {
+    color: #66758f;
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+.count-card h3 {
+    font-size: 37px;
+    color: #b20d36;
+}
+
+.content-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #25304b0a;
+}
+
+.search-section {
+    padding: 30px 27px;
+}
+
+.search-section h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.search-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+}
+
+.search-controls input,
+.search-controls select {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+    padding: 0 18px;
+    border: 1px solid #d3dbea;
+    border-radius: 11px;
+    font-size: 16px;
+    background: white;
+    outline: none;
+}
+
+.search-controls input:focus,
+.search-controls select:focus {
+    border-color: #ad0d32;
+    box-shadow: 0 0 0 3px #ad0d3210;
+}
+
+.refresh-btn {
+    height: 60px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 11px;
+    background: #ad0d32;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.refresh-btn:hover {
+    background: #850b29;
+}
+
+.refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.status {
+    padding-top: 20px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.table-heading {
+    background: #ad0d32;
+    color: white;
+    padding: 22px 28px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0 25px 25px;
+}
+
+table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead {
+    background: #fff0f3;
+    color: #ad0d32;
+}
+
+th, td {
+    padding: 16px 13px;
+    text-align: left;
+    border-bottom: 1px solid #e9edf4;
+    font-size: 15px;
+}
+
+th {
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #fffafb;
+}
+
+.blood-group {
+    color: #ad0d32;
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.update-btn,
+.delete-btn {
+    padding: 10px 13px;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.update-btn {
+    background: #2563eb;
+}
+
+.update-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    background: #c52243;
+}
+
+.delete-btn:hover {
+    background: #850b29;
+}
+
+.update-btn:disabled,
+.delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.empty-row {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+/* UPDATE FORM MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 10, 20, 0.6);
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px #0003;
+    margin: auto;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.modal-header h2 {
+    color: #ad0d32;
+    font-size: 25px;
+}
+
+.close-btn {
+    background: #f1f1f1;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4dbe7;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #f3bdcb;
+    border-color: #ad0d32;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #e8eaf0;
+    color: #333;
+}
+
+.save-btn {
+    background: #ad0d32;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #850b29;
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    color: #778198;
+    padding: 25px;
+}
+
+@media (max-width: 1250px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .navbar {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+@media (max-width: 750px) {
+    .brand h1 {
+        font-size: 24px;
+    }
+
+    .logo {
+        font-size: 35px;
+    }
+
+    .navbar a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 12px;
+    }
+
+    .page-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .page-heading h2 {
+        font-size: 28px;
+    }
+
+    .page-heading p {
+        font-size: 16px;
+    }
+
+    .search-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .search-section {
+        padding: 22px 16px;
+    }
+
+    .table-wrapper {
+        padding: 0 12px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="logo">🩸</div>
+        <div>
+            <h1>Harshini BloodCare</h1>
+            <p>Every donor can make a difference.</p>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html">⌂ &nbsp; Home</a>
+        <a href="register.html">＋ &nbsp; Register Donor</a>
+        <a href="dashboard.html">▦ &nbsp; Dashboard</a>
+        <a href="blood-request.html">Request Blood</a>
+       <a href="blood-requests.html">🩸 &nbsp; View Requests</a>
+        <a href="all-donors.html" class="active">👥 &nbsp; All Donors</a>
+       
+    </nav>
+</header>
+
+<main>
+    <section class="page-heading">
+        <div>
+            <h2>All Registered Donors</h2>
+            <p>Find registered blood donors by name, city, or blood group.</p>
+        </div>
+
+        <div class="count-card">
+            <p>Total Registered Donors</p>
+            <h3 id="totalCount">0</h3>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="search-section">
+            <h3>🔍 Search Donors</h3>
+
+            <div class="search-controls">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search donor name or city..."
+                    aria-label="Search donor name or city"
+                >
+
+                <select id="bloodFilter" aria-label="Filter blood group">
+                    <option value="">All Blood Groups</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+
+                <button class="refresh-btn" id="refreshBtn" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <p class="status" id="status" role="status" aria-live="polite">
+                Loading donor records...
+            </p>
+        </div>
+
+        <div class="table-heading">🩸 Registered Donor Details</div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Blood Group</th>
+                        <th>City</th>
+                        <th>Phone</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="donorTable">
+                    <tr>
+                        <td colspan="8" class="empty-row">Loading donors...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 Harshini BloodCare | Every Drop Counts.</footer>
+
+<!-- UPDATE DONOR MODAL -->
+<div class="modal" id="updateModal" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Update Donor Details</h2>
+            <button class="close-btn" id="closeModal" type="button"
+                    aria-label="Close">&times;</button>
+        </div>
+
+        <form id="updateForm">
+            <input type="hidden" id="donorId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input id="fullName" type="text" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input id="age" type="number" min="18" max="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bloodGroup">Blood Group</label>
+                    <select id="bloodGroup" required>
+                        <option value="">Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input id="city" type="text" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="tel" maxlength="15" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancelUpdate" type="button">
+                    Cancel
+                </button>
+                <button class="save-btn" id="saveBtn" type="submit">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const donorTable = document.getElementById("donorTable");
+const statusText = document.getElementById("status");
+const totalCount = document.getElementById("totalCount");
+const searchInput = document.getElementById("searchInput");
+const bloodFilter = document.getElementById("bloodFilter");
+const refreshBtn = document.getElementById("refreshBtn");
+
+const updateModal = document.getElementById("updateModal");
+const updateForm = document.getElementById("updateForm");
+const saveBtn = document.getElementById("saveBtn");
+
+let donors = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function loadDonors() {
+    statusText.textContent = "Loading donor records...";
+    refreshBtn.disabled = true;
+
+    try {
+        const response = await fetch("/api/donors");
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Unable to load donors.");
+        }
+
+        donors = Array.isArray(data) ? data : (data.donors || []);
+        totalCount.textContent = donors.length;
+        renderDonors();
+    } catch (error) {
+        statusText.textContent = error.message;
+        donorTable.innerHTML = `
+            <tr><td colspan="8" class="empty-row">
+                Unable to load donors. Please check the server.
+            </td></tr>`;
+    } finally {
+        refreshBtn.disabled = false;
+    }
+}
+
+function renderDonors() {
+    const term = searchInput.value.trim().toLowerCase();
+    const group = bloodFilter.value.toUpperCase();
+
+    const filtered = donors.filter(donor => {
+        const name = String(donor.full_name ?? donor.name ?? "");
+        const city = String(donor.city ?? "");
+        const blood = String(donor.blood_group ?? "").toUpperCase();
+
+        return (name.toLowerCase().includes(term) ||
+                city.toLowerCase().includes(term)) &&
+               (!group || blood === group);
+    });
+
+    statusText.textContent =
+        `Showing ${filtered.length} of ${donors.length} donors`;
+
+    if (filtered.length === 0) {
+        donorTable.innerHTML = `
+            <tr><td colspan="8" class="empty-row">
+                No matching donors found.
+            </td></tr>`;
+        return;
+    }
+
+    donorTable.innerHTML = filtered.map(donor => `
+        <tr>
+            <td>${escapeHTML(donor.id)}</td>
+            <td>${escapeHTML(donor.full_name ?? donor.name)}</td>
+            <td>${escapeHTML(donor.age)}</td>
+            <td>${escapeHTML(donor.gender)}</td>
+            <td class="blood-group">${escapeHTML(donor.blood_group)}</td>
+            <td>${escapeHTML(donor.city)}</td>
+            <td>${escapeHTML(donor.phone)}</td>
+            <td>
+                <div class="action-buttons">
+                    <button type="button" class="update-btn"
+                        data-action="update" data-id="${escapeHTML(donor.id)}">
+                        ✏ Update
+                    </button>
+                    <button type="button" class="delete-btn"
+                        data-action="delete" data-id="${escapeHTML(donor.id)}">
+                        🗑 Delete
+                    </button>
+                </div>
+            </td>
+        </tr>
+    `).join("");
+}
+
+function openUpdateForm(donor) {
+    document.getElementById("donorId").value = donor.id;
+    document.getElementById("fullName").value =
+        donor.full_name ?? donor.name ?? "";
+    document.getElementById("age").value = donor.age ?? "";
+    document.getElementById("gender").value = donor.gender ?? "";
+    document.getElementById("bloodGroup").value =
+        donor.blood_group ?? "";
+    document.getElementById("city").value = donor.city ?? "";
+    document.getElementById("phone").value = donor.phone ?? "";
+
+    updateModal.classList.add("show");
+}
+
+function closeUpdateForm() {
+    updateModal.classList.remove("show");
+    updateForm.reset();
+}
+
+document.getElementById("closeModal").addEventListener("click", closeUpdateForm);
+document.getElementById("cancelUpdate").addEventListener("click", closeUpdateForm);
+
+updateModal.addEventListener("click", event => {
+    if (event.target === updateModal) closeUpdateForm();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeUpdateForm();
+});
+
+searchInput.addEventListener("input", renderDonors);
+bloodFilter.addEventListener("change", renderDonors);
+refreshBtn.addEventListener("click", loadDonors);
+
+donorTable.addEventListener("click", async event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const id = button.dataset.id;
+    const donor = donors.find(item => String(item.id) === String(id));
+    if (!donor) return;
+
+    if (button.dataset.action === "update") {
+        openUpdateForm(donor);
+        return;
+    }
+
+    if (!confirm(
+        `Delete donor ${donor.full_name ?? donor.name ?? ""} (ID ${id})?\n\n` +
+        "This action cannot be undone."
+    )) return;
+
+    button.disabled = true;
+
+    try {
+        const response = await fetch(
+            `/api/donors/${encodeURIComponent(id)}`,
+            { method: "DELETE", credentials: "same-origin" }
+        );
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            if (response.status === 401 || response.status === 403) {
+                throw new Error("Admin login required. Please log in first.");
+            }
+            throw new Error(data.message || "Unable to delete donor.");
+        }
+
+        alert(data.message || "Donor deleted successfully.");
+        await loadDonors();
+    } catch (error) {
+        alert(error.message);
+        button.disabled = false;
+    }
+});
+
+updateForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const id = document.getElementById("donorId").value;
+    const age = Number(document.getElementById("age").value);
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!Number.isInteger(age) || age < 18 || age > 100) {
+        alert("Please enter a valid donor age (18–100).");
+        return;
+    }
+
+    if (!/^[0-9+()\-\s]{7,15}$/.test(phone)) {
+        alert("Please enter a valid phone number.");
+        return;
+    }
+
+    const updatedDonor = {
+        full_name: document.getElementById("fullName").value.trim(),
+        age,
+        gender: document.getElementById("gender").value,
+        blood_group: document.getElementById("bloodGroup").value,
+        city: document.getElementById("city").value.trim(),
+        phone
+    };
+
+    if (!updatedDonor.full_name || !updatedDonor.city ||
+        !updatedDonor.gender || !updatedDonor.blood_group) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try {
+        const response = await fetch(
+            `/api/donors/${encodeURIComponent(id)}`,
+            {
+                method: "PUT",
+                credentials: "same-origin",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedDonor)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            if (response.status === 401 || response.status === 403) {
+                throw new Error("Admin login required. Please log in first.");
+            }
+            throw new Error(
+                data.message ||
+                "Unable to update donor. Check the server PUT endpoint."
+            );
+        }
+
+        closeUpdateForm();
+        alert(data.message || "Donor details updated successfully.");
+        await loadDonors();
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Changes";
+    }
+});
+
+loadDonors();
+</script>
+
+</body>
+</html>
