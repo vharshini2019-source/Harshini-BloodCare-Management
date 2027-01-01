@@ -1309,7 +1309,7 @@ app.get(
 
             FROM blood_requests
 
-            ORDER BY created_at ASC
+         ORDER BY id ASC
         `;
 
         db.query(

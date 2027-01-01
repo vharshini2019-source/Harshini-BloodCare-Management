@@ -70,6 +70,7 @@ footer{text-align:center;padding:25px;color:#778198}
 @media(max-width:750px){.brand h1{font-size:24px}.logo{font-size:35px}.navbar a{padding:10px;font-size:13px}main{margin:25px auto;padding:0 12px}.heading{flex-direction:column;align-items:stretch}.heading h2{font-size:28px}.controls{grid-template-columns:1fr}.search{padding:20px}.form-grid{grid-template-columns:1fr}.modal-box{padding:20px}}
 </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -86,9 +87,8 @@ footer{text-align:center;padding:25px;color:#778198}
         <a href="register.html">＋ Register Donor</a>
         <a href="dashboard.html">▦ Dashboard</a>
         <a href="blood-request.html">Request Blood</a>
-        <a href="view-requests.html" class="active">🩸 View Requests</a>
+        <a href="blood-requests.html" class="active">🩸 View Requests</a>
         <a href="all-donors.html">👥 All Donors</a>
-        
     </nav>
 </header>
 
@@ -110,6 +110,7 @@ footer{text-align:center;padding:25px;color:#778198}
             <div class="controls">
                 <input id="searchInput" type="search"
                     placeholder="Search patient, hospital or city...">
+
                 <select id="bloodFilter">
                     <option value="">All Blood Groups</option>
                     <option>A+</option><option>A-</option>
@@ -117,12 +118,17 @@ footer{text-align:center;padding:25px;color:#778198}
                     <option>AB+</option><option>AB-</option>
                     <option>O+</option><option>O-</option>
                 </select>
+
                 <button class="refresh" id="refreshBtn" type="button">↻ Refresh</button>
             </div>
-            <p class="status" id="status" role="status" aria-live="polite">Loading requests...</p>
+
+            <p class="status" id="status" role="status" aria-live="polite">
+                Loading requests...
+            </p>
         </div>
 
         <div class="table-title">🩸 Blood Request Details</div>
+
         <div class="table-wrap">
             <table>
                 <thead>
@@ -138,8 +144,11 @@ footer{text-align:center;padding:25px;color:#778198}
                         <th>Actions</th>
                     </tr>
                 </thead>
+
                 <tbody id="requestTable">
-                    <tr><td colspan="9" class="empty">Loading requests...</td></tr>
+                    <tr>
+                        <td colspan="9" class="empty">Loading requests...</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -148,20 +157,25 @@ footer{text-align:center;padding:25px;color:#778198}
 
 <footer>© 2026 Harshini BloodCare | Every Drop Counts.</footer>
 
-<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+<div class="modal" id="editModal" role="dialog"
+     aria-modal="true" aria-labelledby="editTitle">
+
     <div class="modal-box">
         <div class="modal-head">
             <h2 id="editTitle">Update Blood Request</h2>
-            <button class="close" id="closeModal" type="button" aria-label="Close">×</button>
+            <button class="close" id="closeModal" type="button">×</button>
         </div>
 
         <form id="editForm">
             <input type="hidden" id="requestId">
+
             <div class="form-grid">
+
                 <div class="field">
                     <label for="patientName">Patient Name</label>
                     <input id="patientName" maxlength="100" required>
                 </div>
+
                 <div class="field">
                     <label for="editBlood">Blood Group</label>
                     <select id="editBlood" required>
@@ -172,22 +186,27 @@ footer{text-align:center;padding:25px;color:#778198}
                         <option>O+</option><option>O-</option>
                     </select>
                 </div>
+
                 <div class="field">
                     <label for="units">Units Required</label>
                     <input id="units" type="number" min="1" max="100" required>
                 </div>
+
                 <div class="field">
                     <label for="hospital">Hospital Name</label>
                     <input id="hospital" maxlength="150" required>
                 </div>
+
                 <div class="field">
                     <label for="city">City</label>
                     <input id="city" maxlength="100" required>
                 </div>
+
                 <div class="field">
                     <label for="contactPhone">Contact Phone</label>
                     <input id="contactPhone" type="tel" maxlength="15" required>
                 </div>
+
                 <div class="field">
                     <label for="urgency">Urgency</label>
                     <select id="urgency" required>
@@ -197,7 +216,9 @@ footer{text-align:center;padding:25px;color:#778198}
                         <option>Emergency</option>
                     </select>
                 </div>
+
             </div>
+
             <div class="modal-actions">
                 <button class="cancel" id="cancelBtn" type="button">Cancel</button>
                 <button class="save" id="saveBtn" type="submit">Save Changes</button>
@@ -207,6 +228,7 @@ footer{text-align:center;padding:25px;color:#778198}
 </div>
 
 <script>
+
 const requestTable = document.getElementById("requestTable");
 const statusText = document.getElementById("status");
 const totalCount = document.getElementById("totalCount");
@@ -221,15 +243,19 @@ let requests = [];
 
 function safe(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({
-        "&":"&amp;", "<":"&lt;", ">":"&gt;",
-        '"':"&quot;", "'":"&#39;"
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
     })[c]);
 }
 
-/* Supports common column names used for request fields. */
 function field(row, ...names) {
     for (const name of names) {
-        if (row[name] !== undefined && row[name] !== null) return row[name];
+        if (row[name] !== undefined && row[name] !== null) {
+            return row[name];
+        }
     }
     return "";
 }
@@ -248,53 +274,82 @@ function requestValues(r) {
 }
 
 async function loadRequests() {
+
     statusText.textContent = "Loading blood requests...";
     refreshBtn.disabled = true;
 
     try {
+
         const response = await fetch("/api/blood-requests", {
             credentials: "same-origin"
         });
+
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
             throw new Error(data.message || "Unable to load requests.");
         }
 
-        requests = Array.isArray(data) ? data : (data.requests || []);
+        requests = Array.isArray(data)
+            ? data
+            : (data.requests || []);
+
+        // Sort requests by ID: 1, 2, 3, 4...
+        requests.sort((a, b) => Number(a.id) - Number(b.id));
+
         totalCount.textContent = requests.length;
+
         renderRequests();
+
     } catch (error) {
+
         statusText.textContent = error.message;
+
         requestTable.innerHTML =
             '<tr><td colspan="9" class="empty">Unable to load requests. Check the server.</td></tr>';
+
     } finally {
+
         refreshBtn.disabled = false;
+
     }
 }
 
 function renderRequests() {
+
     const term = searchInput.value.trim().toLowerCase();
     const group = bloodFilter.value.toUpperCase();
 
     const filtered = requests.filter(r => {
+
         const v = requestValues(r);
+
         const searchMatch = [v.patient, v.hospital, v.city]
             .some(x => String(x).toLowerCase().includes(term));
-        return searchMatch && (!group || String(v.blood).toUpperCase() === group);
+
+        return searchMatch &&
+            (!group || String(v.blood).toUpperCase() === group);
+
     });
+
+    // Maintain ascending ID order after filtering.
+    filtered.sort((a, b) => Number(a.id) - Number(b.id));
 
     statusText.textContent =
         `Showing ${filtered.length} of ${requests.length} requests`;
 
     if (!filtered.length) {
+
         requestTable.innerHTML =
             '<tr><td colspan="9" class="empty">No matching blood requests found.</td></tr>';
+
         return;
     }
 
     requestTable.innerHTML = filtered.map(r => {
+
         const v = requestValues(r);
+
         return `<tr>
             <td>${safe(v.id)}</td>
             <td>${safe(v.patient)}</td>
@@ -304,16 +359,30 @@ function renderRequests() {
             <td>${safe(v.city)}</td>
             <td>${safe(v.phone)}</td>
             <td class="urgent">${safe(v.urgency)}</td>
-            <td><div class="actions">
-                <button class="update" type="button" data-action="update" data-id="${safe(v.id)}">✏ Update</button>
-                <button class="delete" type="button" data-action="delete" data-id="${safe(v.id)}">🗑 Delete</button>
-            </div></td>
+
+            <td>
+                <div class="actions">
+                    <button class="update" type="button"
+                        data-action="update" data-id="${safe(v.id)}">
+                        ✏ Update
+                    </button>
+
+                    <button class="delete" type="button"
+                        data-action="delete" data-id="${safe(v.id)}">
+                        🗑 Delete
+                    </button>
+                </div>
+            </td>
         </tr>`;
+
     }).join("");
+
 }
 
 function openEdit(r) {
+
     const v = requestValues(r);
+
     document.getElementById("requestId").value = v.id;
     document.getElementById("patientName").value = v.patient;
     document.getElementById("editBlood").value = v.blood;
@@ -322,18 +391,30 @@ function openEdit(r) {
     document.getElementById("city").value = v.city;
     document.getElementById("contactPhone").value = v.phone;
     document.getElementById("urgency").value = v.urgency;
+
     editModal.classList.add("show");
+
 }
 
 function closeEdit() {
+
     editModal.classList.remove("show");
     editForm.reset();
+
 }
 
-document.getElementById("closeModal").addEventListener("click", closeEdit);
-document.getElementById("cancelBtn").addEventListener("click", closeEdit);
+document.getElementById("closeModal")
+    .addEventListener("click", closeEdit);
+
+document.getElementById("cancelBtn")
+    .addEventListener("click", closeEdit);
+
 editModal.addEventListener("click", e => {
-    if (e.target === editModal) closeEdit();
+
+    if (e.target === editModal) {
+        closeEdit();
+    }
+
 });
 
 searchInput.addEventListener("input", renderRequests);
@@ -341,47 +422,71 @@ bloodFilter.addEventListener("change", renderRequests);
 refreshBtn.addEventListener("click", loadRequests);
 
 requestTable.addEventListener("click", async e => {
+
     const button = e.target.closest("button[data-action]");
+
     if (!button) return;
 
-    const request = requests.find(r => String(r.id) === button.dataset.id);
+    const request = requests.find(
+        r => String(r.id) === button.dataset.id
+    );
+
     if (!request) return;
 
     if (button.dataset.action === "update") {
+
         openEdit(request);
         return;
+
     }
 
     const v = requestValues(request);
-    if (!confirm(`Delete blood request ID ${v.id} for ${v.patient}?\nThis cannot be undone.`)) {
+
+    if (!confirm(
+        `Delete blood request ID ${v.id} for ${v.patient}?\nThis cannot be undone.`
+    )) {
         return;
     }
 
     button.disabled = true;
 
     try {
+
         const response = await fetch(
             `/api/admin/blood-requests/${encodeURIComponent(v.id)}`,
-            { method: "DELETE", credentials: "same-origin" }
+            {
+                method: "DELETE",
+                credentials: "same-origin"
+            }
         );
+
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
+
             if (response.status === 401 || response.status === 403) {
                 throw new Error("Admin login required. Please log in first.");
             }
+
             throw new Error(data.message || "Unable to delete request.");
+
         }
 
         alert(data.message || "Blood request deleted.");
+
         await loadRequests();
+
     } catch (error) {
+
         alert(error.message);
         button.disabled = false;
+
     }
+
 });
 
 editForm.addEventListener("submit", async e => {
+
     e.preventDefault();
 
     const id = document.getElementById("requestId").value;
@@ -389,16 +494,21 @@ editForm.addEventListener("submit", async e => {
     const phone = document.getElementById("contactPhone").value.trim();
 
     if (!Number.isInteger(units) || units < 1 || units > 100) {
+
         alert("Enter a valid number of units.");
         return;
+
     }
 
     if (!/^[0-9+()\-\s]{7,15}$/.test(phone)) {
+
         alert("Enter a valid contact phone number.");
         return;
+
     }
 
     const updated = {
+
         patient_name: document.getElementById("patientName").value.trim(),
         blood_group: document.getElementById("editBlood").value,
         units,
@@ -406,47 +516,68 @@ editForm.addEventListener("submit", async e => {
         city: document.getElementById("city").value.trim(),
         contact_phone: phone,
         urgency: document.getElementById("urgency").value
+
     };
 
     if (!updated.patient_name || !updated.hospital_name || !updated.city) {
+
         alert("Please fill in all fields.");
         return;
+
     }
 
     saveBtn.disabled = true;
     saveBtn.textContent = "Saving...";
 
     try {
+
         const response = await fetch(
             `/api/admin/blood-requests/${encodeURIComponent(id)}`,
             {
                 method: "PUT",
                 credentials: "same-origin",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 body: JSON.stringify(updated)
             }
         );
+
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
+
             if (response.status === 401 || response.status === 403) {
                 throw new Error("Admin login required. Please log in first.");
             }
-            throw new Error(data.message || "Update API not available. Add the server route first.");
+
+            throw new Error(
+                data.message || "Update API not available. Add the server route first."
+            );
+
         }
 
         closeEdit();
+
         alert(data.message || "Blood request updated successfully.");
+
         await loadRequests();
+
     } catch (error) {
+
         alert(error.message);
+
     } finally {
+
         saveBtn.disabled = false;
         saveBtn.textContent = "Save Changes";
+
     }
+
 });
 
 loadRequests();
+
 </script>
 
 </body>
